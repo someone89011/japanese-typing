@@ -1,404 +1,655 @@
-import math
-import random
 import sys
 import time
-from datetime import datetime
+from difflib import SequenceMatcher
 from html import escape
 
-from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtGui import QFont, QShortcut
-from PySide6.QtWidgets import (QApplication, QWidget, QLabel, QPushButton,
-                               QLineEdit, QVBoxLayout, QHBoxLayout, QMessageBox,
-                               QProgressBar, QFrame)
+from PySide6.QtCore import QSignalBlocker, Qt, QTimer
+from PySide6.QtGui import QFont
+from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
+
+import dialogs
+import layout
 import library as db
+import schedule
+import settings
+from arcade import Arcade
+from model import CATEGORIES
+from practice import NAMES, Answer, Question, options
 from romaji import Engine, clean
-from sound import Sounds
-
-GREEN = '#63edbf'
-RED = '#ff7389'
-STYLE = """
-QWidget {background:#10131b; color:#ebeff9; font-size:15px}
-QFrame#panel, QFrame#panel QLabel {background:#191f2c; border-radius:18px}
-QLabel#brand {font-size:21px; font-weight:700; color:#63edbf}
-QLabel#title {font-size:36px; font-weight:700}
-QLabel#kana {font-size:21px; color:#abb8db}
-QLabel#keys {font-size:25px; font-family:Consolas,monospace; color:#929eba}
-QLabel#note {font-size:17px; color:#c3cfee}
-QPushButton {background:#212939; border:1px solid #303b52; padding:9px; border-radius:8px}
-QPushButton:checked {color:#73f2cc; background:#143a37; border-color:#337664}
-QPushButton:hover, QPushButton:focus {border-color:#73f2cc}
-QPushButton:disabled {color:#747e94}
-QProgressBar {background:#30384b; border:none; border-radius:3px}
-QProgressBar::chunk {background:#63edbf; border-radius:3px}
-QLineEdit {background:#101520; border:1px solid #435475; border-radius:9px;
- padding:10px; font-size:18px}
-QLineEdit:focus {border-color:#63edbf}
-"""
+from selection import Selection
+from sound import Sounds, Voice
+from widgets import DIM, GREEN, RED, YELLOW, jp_html
 
 
-class TypingBox(QLineEdit):
-    submitted = Signal(str)
-    advance = Signal()
-    ime = False
-    composing = False
-
-    def inputMethodEvent(self, event):
-        if not self.ime:
-            event.ignore()
-            return
-        self.composing = bool(event.preeditString())
-        super().inputMethodEvent(event)
-        if event.commitString():
-            self.submitted.emit(event.commitString())
-            if not self.composing:
-                self.clear()
-
-    def keyPressEvent(self, event):
-        if self.composing:
-            super().keyPressEvent(event)
-        elif event.key() in (Qt.Key_Return, Qt.Key_Enter):
-            self.advance.emit()
-        elif event.text().isprintable() and event.text() and not (
-                event.modifiers() & (Qt.ControlModifier | Qt.AltModifier)):
-            self.submitted.emit(event.text())
+def diff(text, expected):
+    out = []
+    for op, i, j, a, b in SequenceMatcher(
+        None, text, expected, autojunk=False
+    ).get_opcodes():
+        if op == "equal":
+            out.append(escape(text[i:j]))
         else:
-            event.ignore()
+            out.append(
+                f'<s style="color:{RED}">{escape(text[i:j])}</s><b style="color:{GREEN}">{escape(expected[a:b])}</b>'
+            )
+    return "".join(out)
 
 
-class Window(QWidget):
+class Window(QWidget, Arcade, Selection):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('かな • 日文打字與句式練習')
-        self.resize(1040, 680)
-        self.deck = db.load('deck.json')
-        for card in self.deck:
-            db.validate(card)
-        self.data = db.load('progress.json')
+        self.bank = db.Bank()
+        self.config = settings.load()
+        self.data = db.read("progress.json", {})
+        for key in ("cards", "weak_tags", "pb", "history", "events", "sentences"):
+            default = [] if key in ("history", "events") else {}
+            if type(self.data.setdefault(key, default)) is not type(default):
+                raise ValueError("progress.json 欄位錯誤 " + key)
         self.audio = Sounds()
-        self.mode = 0
+        self.voice = Voice()
         self.card = None
-        self.finished = False
-        self.build()
-        self.flash = QTimer(self, singleShot=True, interval=170)
-        self.flash.timeout.connect(self.render)
+        self.recent = []
+        self.mode = 5
+        self.q = None
+        self.focused = False
+
         self.clock = QTimer(self, interval=50)
         self.clock.timeout.connect(self.update_clock)
-        self.reset(0)
+        self.flash = QTimer(self, singleShot=True, interval=260)
+        self.flash.timeout.connect(lambda: self.box.setStyleSheet(""))
+        layout.build(self)
+        self.refresh()
+        self.reset(5)
+        if self.bank.errors:
+            self.notice("已略過無效題目，可在題庫管理檢查。")
 
-    def build(self):
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(30,24,30,22)
-        layout.setSpacing(18)
+    @property
+    def speed(self):
+        return self.mode in (3, 4)
 
-        def row():
-            line = QHBoxLayout()
-            layout.addLayout(line)
-            return line
+    def refresh(self):
+        self.deck = self.bank.user + (self.bank.samples if self.config["demo"] else [])
+        self.audio.muted = self.config["mute"]
+        self.mute.setChecked(self.audio.muted)
+        if self.audio.muted:
+            self.voice.stop()
 
-        def label(parent, name, text=''):
-            widget = QLabel(text)
-            widget.setObjectName(name)
-            widget.setTextFormat(Qt.PlainText)
-            widget.setAlignment(Qt.AlignCenter)
-            parent.addWidget(widget)
-            return widget
+    def save(self, name, obj):
+        try:
+            db.save(db.DATA / name, obj)
+        except OSError as exc:
+            QMessageBox.warning(self, "無法儲存", f"{name}：{exc}")
 
-        def button(parent, text, key, action, toggle=False):
-            b = QPushButton(text+'  '+key)
-            b.setCheckable(toggle)
-            b.clicked.connect(lambda: action())
-            QShortcut(key, self, activated=b.click)
-            parent.addWidget(b)
-            return b
+    def persist(self):
+        self.save("progress.json", self.data)
 
-        top = row()
-        label(top, 'brand', 'かな  /  日文練習')
-        top.addStretch()
-        self.input_mode = button(top,'羅馬字','F6',self.switch_input,True)
-        self.hide_kana = button(top,'假名','F7',self.toggle_kana,True)
-        self.mute = button(top,'靜音','Ctrl+M',self.toggle_audio,True)
-        menu = row()
-        self.tabs = [button(menu, name, f'F{i+1}', lambda i=i: self.reset(i), True)
-                     for i,name in enumerate(('單字','文法句式','錯題特訓','60 秒衝分','20 題 Sprint'))]
-        stats = row()
-        self.stats = label(stats,'stats')
-        stats.addStretch()
-        self.timer = label(stats,'timer')
-        panel = QFrame()
-        panel.setObjectName('panel')
-        layout.addWidget(panel,1)
-        body = QVBoxLayout(panel)
-        body.setContentsMargins(32,22,32,22)
-        self.tags = label(body,'brand')
-        body.addStretch()
-        self.kana = label(body,'kana')
-        self.title = label(body,'title')
-        self.keys = label(body,'keys')
-        self.keys.setTextFormat(Qt.RichText)
-        for item in (self.title,self.keys,self.kana):
-            item.setWordWrap(True)
-            item.setTextInteractionFlags(Qt.NoTextInteraction)
-        self.bar = QProgressBar()
-        self.bar.setTextVisible(False)
-        self.bar.setFixedHeight(6)
-        body.addWidget(self.bar)
-        body.addStretch()
-        self.note = label(body,'note')
-        self.note.setWordWrap(True)
-        self.box = TypingBox()
-        self.box.submitted.connect(self.submit)
-        self.box.advance.connect(self.advance)
-        self.box.setAlignment(Qt.AlignCenter)
-        body.addWidget(self.box)
-        bottom = row()
-        self.copy_btn = button(bottom,'📋 複製進度問 AI','Ctrl+Shift+C',self.copy_progress)
-        self.import_btn = button(bottom,'📥 從剪貼簿匯入新題庫','Ctrl+Shift+V',self.import_cards)
-        bottom.addStretch()
-        button(bottom,'回到輸入','Esc',self.focus_box)
+    def closeEvent(self, event):
+        self.voice.stop()
+        self.persist()
+        super().closeEvent(event)
 
-    def focus_box(self):
+    def notice(self, text, color=YELLOW):
+        self.note.setTextFormat(Qt.PlainText)
+        self.note.setText(text)
+        self.note.setStyleSheet("color:" + color)
+
+    def toggle(self, key):
+        self.config[key] = not self.config[key]
+        self.save("settings.json", self.config)
+        self.refresh()
+        self.render()
         self.box.setFocus()
 
-    def toggle_audio(self):
-        self.audio.muted = self.mute.isChecked()
-        self.focus_box()
-
-    def toggle_kana(self):
-        self.kana.setVisible(not self.hide_kana.isChecked())
-        self.focus_box()
+    def focus_mode(self):
+        self.focused = self.focus_btn.isChecked()
+        for widget in (self.header, self.toolbar, self.right, self.nav[3], self.nav[4]):
+            widget.setVisible(not self.focused)
+        self.focus_btn.setText("退出專注  F11" if self.focused else "專注  F11")
+        self.status()
+        self.box.setFocus()
 
     def switch_input(self):
         self.box.ime = self.input_mode.isChecked()
-        self.input_mode.setText(('Windows IME' if self.box.ime else '羅馬字')+'  F6')
-        self.box.setAttribute(Qt.WA_InputMethodEnabled, self.box.ime)
-        self.reset(self.mode)
+        self.input_mode.setText(("假名 IME" if self.box.ime else "羅馬字") + "  F6")
+        if self.speed or not self.card:
+            self.reset(self.mode)
+        else:
+            self.restart()
+
+    def settings(self):
+        demo = self.config["demo"]
+        dialogs.settings_dialog(self)
+        self.save("settings.json", self.config)
+        self.refresh()
+        if demo != self.config["demo"]:
+            self.reset(self.mode)
+        else:
+            self.render()
+        self.box.setFocus()
+
+    def statistics(self):
+        dialogs.statistics(self, schedule.stats(self.data, self.deck))
+        self.box.setFocus()
+
+    def manage(self):
+        dialogs.manage(self)
+        self.refresh()
+        if not self.card:
+            self.reset(self.mode)
+        self.box.setFocus()
+
+    def copy_progress(self, *args):
+        QApplication.clipboard().setText(
+            db.prompt(self.bank.user + self.bank.samples, self.data, *args)
+        )
+        self.notice("已複製出題提示及弱項統計，請貼到 AI 對話。")
+        self.box.setFocus()
+
+    def import_cards(self):
+        try:
+            items, duplicates, errors = self.bank.preview(
+                QApplication.clipboard().text()
+            )
+            result = dialogs.preview(self, items, duplicates, errors)
+            if items and result:
+                self.bank.add(items, result == 1)
+                self.refresh()
+                destination = "待審核" if result == 1 else "已確認"
+                QMessageBox.information(
+                    self,
+                    "匯入完成",
+                    f"{destination} {len(items)} 題，重複 {duplicates}，失敗 {len(errors)}。",
+                )
+                if not self.card:
+                    self.reset(self.mode)
+        except (ValueError, OSError, RecursionError) as e:
+            QMessageBox.warning(self, "匯入失敗", str(e))
+        self.box.setFocus()
+
+    def set_level(self, index):
+        self.config["level"] = index
+        self.save("settings.json", self.config)
+        if self.card in self.deck and options(self.card, index):
+            self.prepare(self.card)
+        else:
+            self.next_card()
+
+    def set_scope(self, index):
+        self.config["scope"] = index
+        self.save("settings.json", self.config)
+        if self.q and not self.complete:
+            self.q.local = bool(self.q.spans and index)
+            self.q.targets = self.q.blanks if self.q.local else [self.q.parts]
+            self.restart()
+
+    def set_judge(self, index):
+        self.config["judge"] = index
+        self.save("settings.json", self.config)
+        if self.q and not self.complete:
+            self.restart()
 
     def reset(self, mode):
         self.clock.stop()
-        if getattr(self, 'attempted', False):
-            self.persist()
         self.mode = mode
-        for i,b in enumerate(self.tabs):
-            b.setChecked(i == mode)
-        self.start = None
-        self.last_tick = None
-        self.finished = False
-        self.correct = self.errors = self.combo = self.best = self.count = self.score = 0
-        self.timer.setStyleSheet('')
-        self.timer.setText(('自由練習','自由練習','加權抽題','60 秒','0 / 20')[mode])
-        self.copy_btn.setEnabled(True)
-        self.import_btn.setEnabled(True)
+        self.begin()
+        for i, b in self.nav.items():
+            b.setChecked(mode == i)
         self.next_card()
 
     def next_card(self):
-        pool = [c for c in self.deck if self.mode >= 2 or c['type']==('word','grammar')[self.mode]]
-        if self.mode == 2:
-            missed = [c for c in pool if self.data['cards'].get(c['text'],{}).get('errors')]
-            if missed:
-                pool = missed
-        pool = [c for c in pool if c != self.card] or pool
-        weights = [db.weight(self.data['cards'][c['text']]) for c in pool] if (
-            self.mode == 2 and missed) else None
-        self.card = random.choices(pool, weights)[0]
-        self.engine = Engine(self.card['kana'])
-        self.accepted = ''
-        self.targets = [clean(self.card[k]) for k in ('text','kana')]
-        self.complete = self.attempted = False
-        self.tags.setText('  ·  '.join(self.card['tags']))
-        self.title.setText(self.card['text'])
-        self.kana.setText(self.card['kana'])
-        self.note.setText('輸入第一個字開始計時' if self.mode >= 3 and self.start is None else self.card['meaning'])
+        card = self.select_card()
+        if card:
+            self.prepare(card)
+        else:
+            self.empty()
+
+    def empty(self):
+        self.card = self.q = None
+        self.level.setEnabled(not self.speed)
+        for w in (self.import_btn, self.bank_btn, self.copy_btn):
+            w.setEnabled(True)
+        self.complete = False
+        self.voice.stop()
         self.box.clear()
+        self.box.setEnabled(False)
+        for widget in (
+            self.help_btn,
+            self.voice_btn,
+            self.clear_btn,
+            self.reveal_btn,
+            self.next_btn,
+        ):
+            widget.setEnabled(False)
+        for widget in self.ratings:
+            widget.hide()
+        self.details.populate(None)
+        self.stack.setCurrentIndex(0)
+        for w in (
+            self.kana,
+            self.keys,
+            self.tags,
+            self.subtitle,
+            self.mode_label,
+            self.meaning,
+        ):
+            w.clear()
+        self.title.setText("暫無適用題目")
+        self.notice("請切換難度、啟用示範題或匯入題庫。")
+        self.bar.setValue(0)
+        self.status()
+
+    def prepare(self, c, spans=None, level=None):
+        self.voice.stop()
+        self.card = c
+        if not self.recent or self.recent[-1] != c["id"]:
+            self.recent = (self.recent + [c["id"]])[-3:]
+        self.q = Question(c, level or self.choose_level(c), self.config["scope"], spans)
+        self.question_start = time.monotonic()
+        self.mistakes = 0
+        self.wrong_keys = []
+        self.event = None
+        self.complete = False
+        self.start_input()
+
+    def restart(self):
+        if not self.q:
+            return
+        if self.speed:
+            self.reset(self.mode)
+        elif self.complete:
+            self.prepare(self.card, self.q.spans, self.q.level)
+        else:
+            self.q.index = 0
+            self.q.hint = ""
+            self.start_input()
+
+    def start_input(self):
+        q = self.q
+        for w in (self.next_btn, self.clear_btn, self.box, self.voice_btn):
+            w.setEnabled(True)
+        self.selector_state()
+        self.box.deferred = not self.speed and (
+            self.config["judge"] == 2 or self.config["judge"] == 0 and q.level == 6
+        )
+        self.box.review = False
         self.box.composing = False
+        self.box.setReadOnly(False)
+        self.box.setMaxLength(2048)
         self.box.setAttribute(Qt.WA_InputMethodEnabled, self.box.ime)
-        self.box.setPlaceholderText('請用日文 IME 確認漢字或假名' if self.box.ime else '直接輸入英文字母')
-        self.focus_box()
+        self.responses = []
+        self.new_answer()
+        self.meaning.setText(self.card["zh"])
+        self.meaning.setStyleSheet("font-size:30px" if q.level == 6 else "")
+        self.tags.setText(f"{self.card['level']}   {CATEGORIES[self.card['category']]}")
+        self.subtitle.setText(f"LV{q.level}   {NAMES[q.level - 1]}")
+        self.mode_label.setText(
+            ("局部填空" if q.local else "完整句子")
+            + "   /   "
+            + ("完成後判斷" if self.box.deferred else "即時判斷")
+        )
+        self.clear_btn.setText("重開  Esc" if self.speed else "重打  Esc")
+        self.next_btn.setText(
+            "提交  Enter"
+            if self.box.deferred
+            else "完成後換題"
+            if self.speed
+            else "下一題  Enter"
+        )
+        self.next_btn.setEnabled(self.box.deferred)
+        for b in self.ratings:
+            b.hide()
+        self.guide()
+        self.side()
+        self.status()
         self.render()
 
-    def render(self, wrong=False):
-        if self.finished:
-            return
-        if self.box.ime:
-            typed = self.accepted
-            target = next(t for t in self.targets if t.startswith(typed))
-            rest = target[len(typed):]
+    def selector_state(self):
+        self.level.setEnabled(not self.speed)
+        self.judge.setEnabled(not self.speed and not self.complete)
+        self.scope.setEnabled(bool(self.q.spans and not self.complete))
+        with QSignalBlocker(self.scope):
+            self.scope.setCurrentIndex(self.config["scope"] if self.q.spans else 0)
+        for widget in (self.bank_btn, self.copy_btn, self.import_btn):
+            widget.setEnabled(not self.speed or self.finished)
+
+    def new_answer(self):
+        self.answer = Answer(self.q.targets[self.q.index], self.box.ime)
+        self.engine = self.answer.engine
+        self.box.clear()
+        self.box.setStyleSheet("")
+        self.box.setPlaceholderText(
+            "請輸入假名或原文" if self.box.ime else "在此輸入羅馬字"
+        )
+        self.box.setFocus()
+
+    def guide(self):
+        q = self.q
+        message = (
+            "請默寫學過的原句"
+            if q.level == 6
+            else "輸入完整句子"
+            if q.spans and not q.local
+            else "輸入第一個字開始計時"
+            if self.speed and self.start is None
+            else "依照假名輸入，標點及空白可略過"
+        )
+        if q.local:
+            message = f"依次填空   {q.index + 1} / {len(q.blanks)}"
+        self.notice(message, DIM)
+
+    def side(self):
+        q = self.q
+        locked = q.locked and not self.complete
+        self.details.populate(None if locked else self.card)
+        self.stack.setCurrentIndex(int(locked))
+        self.help_btn.setVisible(not self.speed and not self.complete and q.level >= 2)
+        self.help_btn.setEnabled(not self.speed and not self.complete and q.level >= 2)
+        self.reveal_btn.setVisible(locked)
+        self.reveal_btn.setEnabled(locked)
+        self.goal.setText(
+            (
+                "根據中文，默寫學過的原句。其他表達不代表文法錯誤。"
+                if q.level == 6
+                else "依次輸入標示的空格。"
+                if q.local
+                else "回憶空格內容，連同看得見的部分輸入完整句子。"
+            )
+            + "\n\n提示、朗讀或查看答案後，這題會記為輔助練習。"
+        )
+        self.clue.setText(q.hint or "需要提示？按 Ctrl+H 逐步查看。")
+
+    def hint(self):
+        if self.q and not self.complete:
+            self.notice(self.q.next_hint())
+            self.side()
+            self.render()
+            self.box.setFocus()
+
+    def reveal(self):
+        self.q.revealed = True
+        self.notice("已揭曉，仍可繼續打字完成。")
+        self.side()
+        self.render()
+        self.box.setFocus()
+
+    def speak(self):
+        if self.audio.muted:
+            self.notice("已靜音，按 Ctrl+M 開啟。")
+        elif self.voice.play(self.card["jp"]):
+            if not self.complete:
+                self.q.voice = True
         else:
-            typed, rest = self.engine.typed, self.engine.remaining
-        color = RED if wrong else '#929eba'
-        self.keys.setText(f'<span style="color:{GREEN}">{escape(typed)}</span>'
-                          f'<span style="color:{color}">{escape(rest)}</span>')
-        self.bar.setRange(0,len(typed+rest))
-        self.bar.setValue(len(typed))
-        self.box.setStyleSheet('border:2px solid '+RED+';background:#492533' if wrong else '')
-        self.stats.setText(f'完成  {self.count}     •     Combo  {self.combo}     •     得分  {self.score}     •     錯誤  {self.errors}')
+            self.notice("未找到日文語音，請安裝系統的日語文字轉語音套件。")
+        self.box.setFocus()
+
+    def status(self):
+        if self.speed:
+            self.stats.setText(
+                f"完成 {self.count}　 Combo {self.combo}　 得分 {self.score}　 錯誤 {self.errors}"
+            )
+            return
+        s = schedule.stats(self.data, self.deck)
+        text = f"今日  {s['today']} / {self.config['goal']}    ·    待重溫  {s['due']}"
+        if not self.focused:
+            text += f"    ·    連續獨立答啱  {s['streak']}    ·    獨立正確率  {s['accuracy']}"
+        self.stats.setText(text)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        QTimer.singleShot(0, self, self.render)
+
+    def render(self):
+        if self.finished or not self.card:
+            return
+        q = self.q
+        open_answer = self.complete or q.revealed
+        hidden = q.level == 6 and not open_answer
+        self.title.setText(
+            '<span style="font-size:20px;color:#94A3B8">請默寫學過的原句</span>'
+            if hidden
+            else jp_html(
+                q,
+                self.complete,
+                self.config["colors"],
+                max(300, self.left.width() - 65),
+            )
+        )
+        self.kana.setText(
+            self.card["kana"]
+            if open_answer
+            else q.visible("kana")
+            if self.config["kana"]
+            else ""
+        )
+        self.kana.setVisible(bool(self.kana.text()))
+        roman = ""
+        if open_answer:
+            roman = Engine(self.card["kana"]).remaining
+        elif q.level == 1 and self.config["roman"]:
+            if self.box.ime or self.box.deferred:
+                roman = self.engine.remaining
+            else:
+                typed, rest = self.engine.typed, self.engine.remaining
+                if len(typed + rest) > 35:
+                    typed, rest = ("&#8203;".join(part) for part in (typed, rest))
+                roman = f'<span style="color:{GREEN}">{typed}</span>{rest}'
+        self.keys.setText(
+            roman if len(roman) < 35 or "<" in roman else "&#8203;".join(roman)
+        )
+        self.keys.setVisible(bool(roman))
+        if not self.complete and not self.box.deferred and not self.box.composing:
+            self.box.setText(self.answer.typed)
+        fraction = (
+            0
+            if self.box.deferred or hidden
+            else len(self.answer.typed) / max(1, len(self.answer.expected))
+        )
+        self.bar.setRange(0, 100)
+        self.bar.setValue(
+            100
+            if self.complete
+            else min(99, int(100 * (q.index + fraction) / len(q.targets)))
+        )
+
+    def undo_key(self):
+        if not self.speed and not self.complete and self.answer.typed:
+            text = self.answer.typed[:-1]
+            self.new_answer()
+            self.answer.check(text)
+            self.render()
+
+    def log_key(self, ok):
+        s = self.data["cards"].setdefault(
+            self.card["text"],
+            {"attempts": 0, "errors": 0, "keys": 0, "clears": 0, "mastery": 0},
+        )
+        s["keys"] += 1
+        if not ok:
+            self.mistakes += 1
+            s["errors"] += 1
+            for tag in self.card["tags"]:
+                weak = self.data["weak_tags"]
+                weak[tag] = weak.get(tag, 0) + 1
+        self.score_key(ok, play=not self.box.deferred)
+
+    def submit(self, text):
+        if self.finished or self.complete or not self.card or self.box.deferred:
+            return
+        wrong = False
+        for c in clean(text):
+            now = time.monotonic()
+            if self.speed:
+                if self.start is None:
+                    self.start = now
+                    self.deadline = now + 60
+                    self.clock.start()
+                    self.guide()
+                if self.mode == 3 and now >= self.deadline:
+                    self.finish(now)
+                    return
+            ok = self.answer.feed(c)
+            self.log_key(ok)
+            if not ok:
+                wrong = True
+                self.wrong_keys.append((len(self.answer.typed), c))
+            if self.answer.done and self.accept_part():
+                return
         if wrong:
+            self.notice(
+                "與原句不一致" if self.q.level == 6 else "輸入不一致，請再試一次", RED
+            )
+            self.box.setStyleSheet(
+                "QLineEdit#answer{border:2px solid #FB7185;color:#FB7185}"
+            )
             self.flash.start()
+        elif not self.q.hint:
+            self.guide()
+        self.render()
+        if self.speed:
+            self.status()
+
+    def accept_part(self):
+        self.responses.append(self.answer.typed)
+        if self.q.index + 1 < len(self.q.targets):
+            self.q.index += 1
+            self.q.hint = ""
+            self.new_answer()
+            self.guide()
+            self.side()
+            self.render()
+            return False
+        self.finish_question(False)
+        return True
 
     def advance(self):
+        if self.box.composing or not self.card:
+            return
         if self.finished:
             self.reset(self.mode)
         elif self.complete:
             self.next_card()
-
-    def submit(self, text):
-        if self.finished or self.complete:
-            return
-        for char in clean(text):
-            now = time.monotonic()
-            if self.start is None:
-                self.start = now
-                self.deadline = now+60
-                if self.mode >= 3:
-                    self.clock.start()
-                    self.copy_btn.setEnabled(False)
-                    self.import_btn.setEnabled(False)
-                    self.note.setText(self.card['meaning'])
-            if self.mode == 3 and now >= self.deadline:
-                self.finish(now)
+        elif self.box.deferred:
+            text = clean(self.box.text())
+            if not text:
+                self.notice("請先輸入答案。")
                 return
-            stats = self.data['cards'].setdefault(self.card['text'], dict(
-                attempts=0, errors=0, keys=0, clears=0, mastery=0))
-            if not self.attempted:
-                stats['attempts'] += 1
-                self.attempted = True
-            stats['keys'] += 1
-            if self.box.ime:
-                candidate = self.accepted+char
-                ok = any(t.startswith(candidate) for t in self.targets)
-                if ok:
-                    self.accepted = candidate
-                self.complete = self.accepted in self.targets
+            if self.answer.check(text):
+                for _ in text:
+                    self.log_key(True)
+                self.accept_part()
             else:
-                ok = self.engine.feed(char)
-                self.complete = self.engine.done
-            if ok:
-                self.correct += 1
-                self.combo += 1
-                self.best = max(self.best,self.combo)
-                self.score += 10 + min(self.combo,50)
-                self.audio.play('type')
-                if self.combo % 5 == 0:
-                    self.audio.play('combo')
-                    if self.mode == 3:
-                        self.deadline += 2
-                        self.update_clock()
+                self.log_key(False)
+                self.audio.play("error")
+                self.responses.append(text)
+                self.finish_question(True)
+
+    def finish_question(self, wrong):
+        self.complete = True
+        s = self.data["cards"][self.card["text"]]
+        s["attempts"] += 1
+        s["clears"] += int(not wrong)
+        s["mastery"] = round((1 - s["errors"] / s["keys"]) * min(1, s["clears"] / 5), 3)
+        self.count += 1
+        if not wrong:
+            self.audio.play("clear")
+        if self.speed:
+            self.persist()
+            if self.mode == 4 and self.count == 20:
+                self.finish(time.monotonic())
             else:
-                self.combo = 0
-                self.errors += 1
-                stats['errors'] += 1
-                for tag in self.card['tags']:
-                    weak = self.data['weak_tags']
-                    weak[tag] = weak.get(tag,0)+1
-                self.audio.play('error')
-            stats['clears'] += int(self.complete)
-            stats['mastery'] = round((1-stats['errors']/stats['keys'])*min(1,stats['clears']/5),3)
-            self.render(not ok)
-            if self.complete:
-                self.count += 1
-                self.audio.play('clear')
-                self.persist()
-                if self.mode == 4 and self.count == 20:
-                    self.finish(now)
-                elif self.mode >= 3:
-                    self.next_card()
-                else:
-                    self.render()
-                    self.note.setText(self.card['meaning']+'　｜　'+self.card['note'])
-                    self.box.setPlaceholderText('✓  Enter 進入下一題')
-                return
-
-    def update_clock(self):
-        now = time.monotonic()
-        if self.mode == 4:
-            self.timer.setText(f'{self.count} / 20     {now-self.start:.1f} s')
+                self.next_card()
             return
-        left = math.ceil(self.deadline-now)
-        if left <= 0:
-            self.finish(now)
-            return
-        if left <= 10 and left != self.last_tick:
-            self.audio.play('tick')
-        self.last_tick = left
-        self.timer.setText(f'{left} 秒')
-        self.timer.setStyleSheet('color:white;background:#be2446;padding:5px' if
-            left <= 10 and int(now*4)%2 else ('color:'+RED if left <= 10 else ''))
-
-    def finish(self, now):
-        self.clock.stop()
-        self.finished = True
-        elapsed = max(.001,now-self.start)
-        accuracy = round(100*self.correct/max(1,self.correct+self.errors),2)
-        cpm = round(60*self.correct/elapsed)
-        name = ('sprint' if self.mode == 4 else '60s')+('_ime' if self.box.ime else '_romaji')
-        result = dict(mode=name,date=datetime.now().isoformat(timespec='seconds'),
-                      seconds=round(elapsed,3),score=self.score,questions=self.count,
-                      accuracy=accuracy,cpm=cpm,max_combo=self.best)
-        pb = self.data['pb'].get(name)
-        record = not pb or (result['seconds'] < pb['seconds'] if self.mode == 4 else self.score > pb['score'])
-        if record:
-            self.data['pb'][name] = result
-        self.data['history'].append(result)
+        self.event = schedule.record(
+            self.data,
+            self.q,
+            self.mistakes,
+            time.monotonic() - self.question_start,
+            wrong,
+        )
         self.persist()
-        self.copy_btn.setEnabled(True)
-        self.import_btn.setEnabled(True)
-        self.timer.setStyleSheet('')
-        self.timer.setText(f'{elapsed:.2f} 秒')
-        self.tags.setText('NEW PB!' if record else '挑戰完成')
+        self.selector_state()
+        self.side()
+        self.render()
+        self.status()
+        self.box.review = True
+        self.box.setReadOnly(True)
+        self.box.setText("  /  ".join(self.responses))
+        self.box.setFocus()
+        self.notice(
+            schedule.RESULTS[self.event["result"]] + "   ·   請評價或按 Enter 繼續",
+            GREEN,
+        )
+        if wrong:
+            self.notice("與原句不一致", RED)
+            self.note.setTextFormat(Qt.RichText)
+            self.note.setText(
+                "與原句不一致　" + diff(self.responses[-1], self.answer.expected)
+            )
+        elif self.wrong_keys:
+            self.notice(
+                "已完成　輸入差異："
+                + "、".join(f"第{i + 1}位 {c}" for i, c in self.wrong_keys[:6]),
+                YELLOW,
+            )
+        self.next_btn.setText("下一題  Enter")
+        self.next_btn.setEnabled(True)
+        self.clear_btn.setText("再練  Esc")
+        for b in self.ratings:
+            b.show()
+        self.box.setFocus()
+
+    def rate(self, n):
+        if self.complete and self.event and not self.speed:
+            schedule.rate(self.data["sentences"][self.card["id"]], self.event, n)
+            self.persist()
+            self.next_card()
+
+    def report(self, result, record):
+        self.status()
+        self.selector_state()
+        self.timer.setStyleSheet("")
+        self.timer.setText(f"{result['seconds']:.2f} 秒")
+        self.tags.setText("NEW PB!" if record else "挑戰完成")
+        self.meaning.setText(f"{self.count} 題   ·   {self.score} 分")
         self.kana.clear()
-        self.title.setText(f'{self.count} 題   ·   {self.score} 分')
-        self.keys.setText(f'{accuracy}%   /   {cpm} CPM')
-        self.note.setText(f'準確率 {accuracy}%　最高 Combo {self.best}')
-        self.box.setStyleSheet('')
-        self.box.setPlaceholderText('Enter 再玩一次')
-        self.bar.setValue(self.bar.maximum())
-        self.audio.play('clear')
-
-    def persist(self):
-        try:
-            db.save(db.DATA/'progress.json',self.data)
-        except OSError as exc:
-            QMessageBox.warning(self,'進度未儲存',str(exc))
-
-    def closeEvent(self,event):
-        self.persist()
-        super().closeEvent(event)
-
-    def copy_progress(self):
-        self.persist()
-        QApplication.clipboard().setText(db.prompt(self.deck,self.data))
-        old = self.note.text()
-        self.note.setText('已複製進度與題庫清單，請貼到 AI 對話。')
-        QTimer.singleShot(1800, self, lambda: self.note.setText(old)
-                          if self.note.text().startswith('已複製進度') else None)
-        self.focus_box()
-
-    def import_cards(self):
-        try:
-            deck, skipped = db.merge(self.deck,QApplication.clipboard().text())
-            db.save(db.DATA/'deck.json',deck)
-            added = len(deck)-len(self.deck)
-            self.deck = deck
-            QMessageBox.information(self,'題庫已更新',f'新增 {added} 題，略過重複 {skipped} 題。')
-        except (ValueError,OSError) as exc:
-            QMessageBox.warning(self,'匯入失敗',str(exc))
-        self.focus_box()
+        self.title.setText(f"<h1>{result['accuracy']}%   /   {result['cpm']} CPM</h1>")
+        self.keys.clear()
+        self.notice(f"最高 Combo {self.best}　按 Enter 再玩一次", GREEN)
+        self.box.clear()
+        self.box.setPlaceholderText("挑戰完成")
+        self.box.review = True
+        self.voice_btn.setEnabled(False)
+        self.next_btn.setText("再玩  Enter")
+        self.next_btn.setEnabled(True)
+        self.bar.setValue(100)
+        self.audio.play("clear")
 
 
 def create_app():
-    app = QApplication(sys.argv)
+    app = QApplication.instance() or QApplication(sys.argv)
     font = QFont()
-    font.setFamilies(['Yu Gothic UI','Meiryo','Noto Sans JP','Microsoft JhengHei UI','Noto Sans CJK JP'])
+    font.setFamilies(
+        [
+            "Yu Gothic UI",
+            "Meiryo",
+            "Noto Sans JP",
+            "Microsoft JhengHei UI",
+            "Noto Sans CJK JP",
+        ]
+    )
     app.setFont(font)
+    from widgets import STYLE
+
     app.setStyleSheet(STYLE)
     return app
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app = create_app()
     try:
         window = Window()
-    except (OSError,ValueError) as error:
-        QMessageBox.critical(None,'無法載入資料',str(error))
+    except (OSError, ValueError) as error:
+        QMessageBox.critical(None, "無法載入資料", str(error))
         sys.exit(1)
     window.show()
     sys.exit(app.exec())

@@ -2,3 +2,8 @@
 __pycache__/
 .pytest_cache/
 sounds/
+
+data/settings.json
+data/pending.json
+data/*.tmp
+.ruff_cache/

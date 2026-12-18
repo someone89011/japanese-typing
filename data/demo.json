@@ -1,0 +1,3050 @@
+[
+  {
+    "id": "n5_word_001",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "興趣",
+    "jp": "公園で写真を撮ります。",
+    "kana": "こうえんでしゃしんをとります。",
+    "zh": "我在公園拍照。",
+    "grammar": "写真を撮る",
+    "tags": [
+      "写真を撮る",
+      "興趣"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "公園",
+        "kana": "こうえん",
+        "type": "noun",
+        "maskable": true,
+        "zh": "公園"
+      },
+      {
+        "id": "c2",
+        "jp": "で",
+        "kana": "で",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作地點"
+      },
+      {
+        "id": "c3",
+        "jp": "写真",
+        "kana": "しゃしん",
+        "type": "noun",
+        "maskable": true,
+        "zh": "照片"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "撮ります",
+        "kana": "とります",
+        "type": "verb",
+        "maskable": true,
+        "zh": "拍攝",
+        "base": "撮る"
+      },
+      {
+        "id": "c6",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "写真を撮る",
+        "chunkIds": [
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "照片用「撮る」，拍攝地點用で。",
+      "connection": "名詞＋を＋撮る",
+      "usage": "旅行記錄",
+      "notes": "取る指取得，拍照寫撮る。",
+      "similar": "取る指取得，拍照寫撮る。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "海で写真を撮りました。",
+        "kana": "うみでしゃしんをとりました。",
+        "zh": "在海邊拍了照片。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_002",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "家庭",
+    "jp": "食後に薬を飲みます。",
+    "kana": "しょくごにくすりをのみます。",
+    "zh": "我飯後服藥。",
+    "grammar": "薬を飲む",
+    "tags": [
+      "薬を飲む",
+      "家庭"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "食後",
+        "kana": "しょくご",
+        "type": "noun",
+        "maskable": true,
+        "zh": "飯後"
+      },
+      {
+        "id": "c2",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c3",
+        "jp": "薬",
+        "kana": "くすり",
+        "type": "noun",
+        "maskable": true,
+        "zh": "藥"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "飲みます",
+        "kana": "のみます",
+        "type": "verb",
+        "maskable": true,
+        "zh": "服用",
+        "base": "飲む"
+      },
+      {
+        "id": "c6",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "薬を飲む",
+        "chunkIds": [
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "日語服藥常用飲む。",
+      "connection": "藥物＋を＋飲む",
+      "usage": "交代服藥時間",
+      "notes": "食前是飯前，食後是飯後。",
+      "similar": "食前是飯前，食後是飯後。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "朝、薬を飲みました。",
+        "kana": "あさ、くすりをのみました。",
+        "zh": "早上吃了藥。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_003",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "交通",
+    "jp": "新宿で電車に乗ります。",
+    "kana": "しんじゅくででんしゃにのります。",
+    "zh": "我在新宿乘電車。",
+    "grammar": "電車に乗る",
+    "tags": [
+      "電車に乗る",
+      "交通"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "新宿",
+        "kana": "しんじゅく",
+        "type": "noun",
+        "maskable": true,
+        "zh": "新宿"
+      },
+      {
+        "id": "c2",
+        "jp": "で",
+        "kana": "で",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作地點"
+      },
+      {
+        "id": "c3",
+        "jp": "電車",
+        "kana": "でんしゃ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "電車"
+      },
+      {
+        "id": "c4",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c5",
+        "jp": "乗ります",
+        "kana": "のります",
+        "type": "verb",
+        "maskable": true,
+        "zh": "乘搭",
+        "base": "乗る"
+      },
+      {
+        "id": "c6",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "電車に乗る",
+        "chunkIds": [
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "に標示登上的交通工具。",
+      "connection": "交通工具＋に＋乗る",
+      "usage": "說明轉車路線",
+      "notes": "下車用電車を降りる。",
+      "similar": "下車用電車を降りる。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "駅でバスに乗ります。",
+        "kana": "えきでばすにのります。",
+        "zh": "在車站坐巴士。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_004",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "家庭",
+    "jp": "寝る前にお風呂に入ります。",
+    "kana": "ねるまえにおふろにはいります。",
+    "zh": "我睡前洗澡。",
+    "grammar": "お風呂に入る",
+    "tags": [
+      "お風呂に入る",
+      "家庭"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "寝る",
+        "kana": "ねる",
+        "type": "verb",
+        "maskable": true,
+        "zh": "睡覺",
+        "base": "寝る"
+      },
+      {
+        "id": "c2",
+        "jp": "前",
+        "kana": "まえ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "之前"
+      },
+      {
+        "id": "c3",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c4",
+        "jp": "お風呂",
+        "kana": "おふろ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "浴缸"
+      },
+      {
+        "id": "c5",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c6",
+        "jp": "入ります",
+        "kana": "はいります",
+        "type": "verb",
+        "maskable": true,
+        "zh": "進入",
+        "base": "入る"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "お風呂に入る",
+        "chunkIds": [
+          "c4",
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "進浴缸泡澡的常用說法。",
+      "connection": "場所＋に＋入る",
+      "usage": "介紹生活習慣",
+      "notes": "淋浴則說シャワーを浴びる。",
+      "similar": "淋浴則說シャワーを浴びる。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "夜、お風呂に入ります。",
+        "kana": "よる、おふろにはいります。",
+        "zh": "晚上洗澡。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_005",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "工作",
+    "jp": "私は必ず約束を守ります。",
+    "kana": "わたしはかならずやくそくをまもります。",
+    "zh": "我一定會守約。",
+    "grammar": "約束を守る",
+    "tags": [
+      "約束を守る",
+      "工作"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "私",
+        "kana": "わたし",
+        "type": "noun",
+        "maskable": true,
+        "zh": "我"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "必ず",
+        "kana": "かならず",
+        "type": "adverb",
+        "maskable": true,
+        "zh": "一定"
+      },
+      {
+        "id": "c4",
+        "jp": "約束",
+        "kana": "やくそく",
+        "type": "noun",
+        "maskable": true,
+        "zh": "約定"
+      },
+      {
+        "id": "c5",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c6",
+        "jp": "守ります",
+        "kana": "まもります",
+        "type": "verb",
+        "maskable": true,
+        "zh": "遵守",
+        "base": "守る"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "約束を守る",
+        "chunkIds": [
+          "c4",
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "守る可以表示遵守承諾。",
+      "connection": "約定＋を＋守る",
+      "usage": "向對方作保證",
+      "notes": "訂下約定用約束をする。",
+      "similar": "訂下約定用約束をする。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "時間を守りましょう。",
+        "kana": "じかんをまもりましょう。",
+        "zh": "大家要守時。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_006",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "學校",
+    "jp": "この本は日本語の勉強に役に立ちます。",
+    "kana": "このほんはにほんごのべんきょうにやくにたちます。",
+    "zh": "這本書對學日語有幫助。",
+    "grammar": "役に立つ",
+    "tags": [
+      "役に立つ",
+      "學校"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "この本",
+        "kana": "このほん",
+        "type": "noun",
+        "maskable": true,
+        "zh": "這本書"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "日本語の勉強",
+        "kana": "にほんごのべんきょう",
+        "type": "noun",
+        "maskable": true,
+        "zh": "日語學習"
+      },
+      {
+        "id": "c4",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c5",
+        "jp": "役",
+        "kana": "やく",
+        "type": "noun",
+        "maskable": true,
+        "zh": "作用"
+      },
+      {
+        "id": "c6",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c7",
+        "jp": "立ちます",
+        "kana": "たちます",
+        "type": "verb",
+        "maskable": true,
+        "zh": "起作用",
+        "base": "立つ"
+      },
+      {
+        "id": "c8",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "役に立つ",
+        "chunkIds": [
+          "c5",
+          "c6",
+          "c7"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表示派得上用場。",
+      "connection": "用途＋に＋役に立つ",
+      "usage": "推薦教材",
+      "notes": "役に立つ表示有用，役に立てる表示加以利用。",
+      "similar": "役に立つ表示有用，役に立てる表示加以利用。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "この地図は役に立ちます。",
+        "kana": "このちずはやくにたちます。",
+        "zh": "這張地圖很有用。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_007",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "交通",
+    "jp": "夜道では車に気をつけます。",
+    "kana": "よみちではくるまにきをつけます。",
+    "zh": "夜晚走路時我會小心車輛。",
+    "grammar": "気をつける",
+    "tags": [
+      "気をつける",
+      "交通"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "夜道",
+        "kana": "よみち",
+        "type": "noun",
+        "maskable": true,
+        "zh": "夜路"
+      },
+      {
+        "id": "c2",
+        "jp": "では",
+        "kana": "では",
+        "type": "particle",
+        "maskable": true,
+        "zh": "場所主題"
+      },
+      {
+        "id": "c3",
+        "jp": "車",
+        "kana": "くるま",
+        "type": "noun",
+        "maskable": true,
+        "zh": "車輛"
+      },
+      {
+        "id": "c4",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c5",
+        "jp": "気",
+        "kana": "き",
+        "type": "noun",
+        "maskable": true,
+        "zh": "注意力"
+      },
+      {
+        "id": "c6",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c7",
+        "jp": "つけます",
+        "kana": "つけます",
+        "type": "verb",
+        "maskable": true,
+        "zh": "留心",
+        "base": "つける"
+      },
+      {
+        "id": "c8",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "気をつける",
+        "chunkIds": [
+          "c5",
+          "c6",
+          "c7"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表示留神某種危險。",
+      "connection": "注意對象＋に＋気をつける",
+      "usage": "交通安全",
+      "notes": "気をつける是主動留心，気がつく是察覺。",
+      "similar": "気をつける是主動留心，気がつく是察覺。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "足元に気をつけてください。",
+        "kana": "あしもとにきをつけてください。",
+        "zh": "請小心腳下。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_008",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "食物",
+    "jp": "毎朝家で朝ご飯を食べます。",
+    "kana": "まいあさいえであさごはんをたべます。",
+    "zh": "我每天早上在家吃早餐。",
+    "grammar": "朝ご飯を食べる",
+    "tags": [
+      "朝ご飯を食べる",
+      "食物"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "毎朝",
+        "kana": "まいあさ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "每天早上"
+      },
+      {
+        "id": "c2",
+        "jp": "家",
+        "kana": "いえ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "家"
+      },
+      {
+        "id": "c3",
+        "jp": "で",
+        "kana": "で",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作地點"
+      },
+      {
+        "id": "c4",
+        "jp": "朝ご飯",
+        "kana": "あさごはん",
+        "type": "noun",
+        "maskable": true,
+        "zh": "早餐"
+      },
+      {
+        "id": "c5",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c6",
+        "jp": "食べます",
+        "kana": "たべます",
+        "type": "verb",
+        "maskable": true,
+        "zh": "吃",
+        "base": "食べる"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "朝ご飯を食べる",
+        "chunkIds": [
+          "c4",
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "朝ご飯指整頓早餐。",
+      "connection": "餐點＋を＋食べる",
+      "usage": "談飲食習慣",
+      "notes": "食事をする也表示用餐。",
+      "similar": "食事をする也表示用餐。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "もう昼ご飯を食べました。",
+        "kana": "もうひるごはんをたべました。",
+        "zh": "已經吃過午飯了。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_009",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "購物",
+    "jp": "駅前の店で靴を買います。",
+    "kana": "えきまえのみせでくつをかいます。",
+    "zh": "我在車站前的商店買鞋。",
+    "grammar": "靴を買う",
+    "tags": [
+      "靴を買う",
+      "購物"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "駅前",
+        "kana": "えきまえ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "車站前"
+      },
+      {
+        "id": "c2",
+        "jp": "の",
+        "kana": "の",
+        "type": "particle",
+        "maskable": true,
+        "zh": "所屬"
+      },
+      {
+        "id": "c3",
+        "jp": "店",
+        "kana": "みせ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "商店"
+      },
+      {
+        "id": "c4",
+        "jp": "で",
+        "kana": "で",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作地點"
+      },
+      {
+        "id": "c5",
+        "jp": "靴",
+        "kana": "くつ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "鞋"
+      },
+      {
+        "id": "c6",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c7",
+        "jp": "買います",
+        "kana": "かいます",
+        "type": "verb",
+        "maskable": true,
+        "zh": "購買",
+        "base": "買う"
+      },
+      {
+        "id": "c8",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "靴を買う",
+        "chunkIds": [
+          "c5",
+          "c6",
+          "c7"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "買う表示購買。",
+      "connection": "商品＋を＋買う",
+      "usage": "購買衣物",
+      "notes": "穿鞋用履く，買鞋用買う。",
+      "similar": "穿鞋用履く，買鞋用買う。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "昨日、服を買いました。",
+        "kana": "きのう、ふくをかいました。",
+        "zh": "昨天買了衣服。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_010",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "學校",
+    "jp": "図書館で本を借ります。",
+    "kana": "としょかんでほんをかります。",
+    "zh": "我在圖書館借書。",
+    "grammar": "本を借りる",
+    "tags": [
+      "本を借りる",
+      "學校"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "図書館",
+        "kana": "としょかん",
+        "type": "noun",
+        "maskable": true,
+        "zh": "圖書館"
+      },
+      {
+        "id": "c2",
+        "jp": "で",
+        "kana": "で",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作地點"
+      },
+      {
+        "id": "c3",
+        "jp": "本",
+        "kana": "ほん",
+        "type": "noun",
+        "maskable": true,
+        "zh": "書"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "借ります",
+        "kana": "かります",
+        "type": "verb",
+        "maskable": true,
+        "zh": "借入",
+        "base": "借りる"
+      },
+      {
+        "id": "c6",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "本を借りる",
+        "chunkIds": [
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "借りる從借入者的角度描述。",
+      "connection": "物件＋を＋借りる",
+      "usage": "借用物品",
+      "notes": "貸す是借出。",
+      "similar": "貸す是借出。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "友達に傘を借りました。",
+        "kana": "ともだちにかさをかりました。",
+        "zh": "向朋友借了傘。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_011",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "時間",
+    "jp": "毎日七時に目を覚まします。",
+    "kana": "まいにちしちじにめをさまします。",
+    "zh": "我每天七點醒來。",
+    "grammar": "目を覚ます",
+    "tags": [
+      "目を覚ます",
+      "時間"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "毎日",
+        "kana": "まいにち",
+        "type": "noun",
+        "maskable": true,
+        "zh": "每天"
+      },
+      {
+        "id": "c2",
+        "jp": "七時",
+        "kana": "しちじ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "七時"
+      },
+      {
+        "id": "c3",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c4",
+        "jp": "目",
+        "kana": "め",
+        "type": "noun",
+        "maskable": true,
+        "zh": "眼睛"
+      },
+      {
+        "id": "c5",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c6",
+        "jp": "覚まします",
+        "kana": "さまします",
+        "type": "verb",
+        "maskable": true,
+        "zh": "醒來",
+        "base": "覚ます"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "目を覚ます",
+        "chunkIds": [
+          "c4",
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "從睡眠中醒來。",
+      "connection": "時間＋に＋目を覚ます",
+      "usage": "描述作息",
+      "notes": "起きる還可以表示起床。",
+      "similar": "起きる還可以表示起床。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "子どもが目を覚ましました。",
+        "kana": "こどもがめをさましました。",
+        "zh": "小朋友醒了。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_012",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "天氣",
+    "jp": "雨の日は傘を差します。",
+    "kana": "あめのひはかさをさします。",
+    "zh": "下雨天我會撐傘。",
+    "grammar": "傘を差す",
+    "tags": [
+      "傘を差す",
+      "天氣"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "雨の日",
+        "kana": "あめのひ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "雨天"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "傘",
+        "kana": "かさ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "雨傘"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "差します",
+        "kana": "さします",
+        "type": "verb",
+        "maskable": true,
+        "zh": "撐起",
+        "base": "差す"
+      },
+      {
+        "id": "c6",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "傘を差す",
+        "chunkIds": [
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "差す在此表示把傘撐起。",
+      "connection": "傘＋を＋差す",
+      "usage": "雨天外出",
+      "notes": "持つ只是拿著，未必撐開。",
+      "similar": "持つ只是拿著，未必撐開。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "二人で傘を差しました。",
+        "kana": "ふたりでかさをさしました。",
+        "zh": "兩人一起撐了傘。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_013",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "工作",
+    "jp": "会社で電話に出ます。",
+    "kana": "かいしゃででんわにでます。",
+    "zh": "我在公司接電話。",
+    "grammar": "電話に出る",
+    "tags": [
+      "電話に出る",
+      "工作"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "会社",
+        "kana": "かいしゃ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "公司"
+      },
+      {
+        "id": "c2",
+        "jp": "で",
+        "kana": "で",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作地點"
+      },
+      {
+        "id": "c3",
+        "jp": "電話",
+        "kana": "でんわ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "電話"
+      },
+      {
+        "id": "c4",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c5",
+        "jp": "出ます",
+        "kana": "でます",
+        "type": "verb",
+        "maskable": true,
+        "zh": "接聽",
+        "base": "出る"
+      },
+      {
+        "id": "c6",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "電話に出る",
+        "chunkIds": [
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表示接聽來電。",
+      "connection": "電話＋に＋出る",
+      "usage": "辦公室通話",
+      "notes": "打電話是電話をかける。",
+      "similar": "打電話是電話をかける。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "今は電話に出られません。",
+        "kana": "いまはでんわにでられません。",
+        "zh": "現在不能接電話。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_014",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "興趣",
+    "jp": "週末は家で音楽を聞きます。",
+    "kana": "しゅうまつはいえでおんがくをききます。",
+    "zh": "週末我在家聽音樂。",
+    "grammar": "音楽を聞く",
+    "tags": [
+      "音楽を聞く",
+      "興趣"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "週末",
+        "kana": "しゅうまつ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "週末"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "家",
+        "kana": "いえ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "家"
+      },
+      {
+        "id": "c4",
+        "jp": "で",
+        "kana": "で",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作地點"
+      },
+      {
+        "id": "c5",
+        "jp": "音楽",
+        "kana": "おんがく",
+        "type": "noun",
+        "maskable": true,
+        "zh": "音樂"
+      },
+      {
+        "id": "c6",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c7",
+        "jp": "聞きます",
+        "kana": "ききます",
+        "type": "verb",
+        "maskable": true,
+        "zh": "聆聽",
+        "base": "聞く"
+      },
+      {
+        "id": "c8",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "音楽を聞く",
+        "chunkIds": [
+          "c5",
+          "c6",
+          "c7"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "聞く可表示聽聲音。",
+      "connection": "內容＋を＋聞く",
+      "usage": "介紹興趣",
+      "notes": "聞こえる指自然聽到。",
+      "similar": "聞こえる指自然聽到。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "ラジオを聞きます。",
+        "kana": "らじおをききます。",
+        "zh": "我聽收音機。"
+      }
+    ]
+  },
+  {
+    "id": "n5_word_015",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "word",
+    "topic": "家庭",
+    "jp": "夕食の後にお皿を洗います。",
+    "kana": "ゆうしょくのあとにおさらをあらいます。",
+    "zh": "我晚飯後洗碗碟。",
+    "grammar": "お皿を洗う",
+    "tags": [
+      "お皿を洗う",
+      "家庭"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "夕食の後",
+        "kana": "ゆうしょくのあと",
+        "type": "noun",
+        "maskable": true,
+        "zh": "晚餐後"
+      },
+      {
+        "id": "c2",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c3",
+        "jp": "お皿",
+        "kana": "おさら",
+        "type": "noun",
+        "maskable": true,
+        "zh": "碟子"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "洗います",
+        "kana": "あらいます",
+        "type": "verb",
+        "maskable": true,
+        "zh": "清洗",
+        "base": "洗う"
+      },
+      {
+        "id": "c6",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "phrase",
+        "label": "お皿を洗う",
+        "chunkIds": [
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "洗う表示清洗。",
+      "connection": "物品＋を＋洗う",
+      "usage": "分配家務",
+      "notes": "拭く是擦拭。",
+      "similar": "拭く是擦拭。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "食事の前に手を洗います。",
+        "kana": "しょくじのまえにてをあらいます。",
+        "zh": "吃飯前洗手。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_001",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "家庭",
+    "jp": "父は学校の先生です。",
+    "kana": "ちちはがっこうのせんせいです。",
+    "zh": "我爸爸是學校老師。",
+    "grammar": "～です",
+    "tags": [
+      "～です",
+      "家庭"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "父",
+        "kana": "ちち",
+        "type": "noun",
+        "maskable": true,
+        "zh": "爸爸"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "学校",
+        "kana": "がっこう",
+        "type": "noun",
+        "maskable": true,
+        "zh": "學校"
+      },
+      {
+        "id": "c4",
+        "jp": "の",
+        "kana": "の",
+        "type": "particle",
+        "maskable": true,
+        "zh": "所屬"
+      },
+      {
+        "id": "c5",
+        "jp": "先生",
+        "kana": "せんせい",
+        "type": "noun",
+        "maskable": true,
+        "zh": "老師"
+      },
+      {
+        "id": "c6",
+        "jp": "です",
+        "kana": "です",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "是"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～です",
+        "chunkIds": [
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "禮貌地說明身分。",
+      "connection": "名詞＋です",
+      "usage": "向別人介紹家人",
+      "notes": "對外說自己父親用父，稱呼別人父親用お父さん。",
+      "similar": "對外說自己父親用父，稱呼別人父親用お父さん。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "母は看護師です。",
+        "kana": "はははかんごしです。",
+        "zh": "我媽媽是護士。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_002",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "工作",
+    "jp": "毎朝九時に働き始めます。",
+    "kana": "まいあさくじにはたらきはじめます。",
+    "zh": "我每天早上九點開始工作。",
+    "grammar": "～ます",
+    "tags": [
+      "～ます",
+      "工作"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "毎朝",
+        "kana": "まいあさ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "每天早上"
+      },
+      {
+        "id": "c2",
+        "jp": "九時",
+        "kana": "くじ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "九點"
+      },
+      {
+        "id": "c3",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c4",
+        "jp": "働き始め",
+        "kana": "はたらきはじめ",
+        "type": "verb",
+        "maskable": true,
+        "zh": "開始工作",
+        "base": "働き始める"
+      },
+      {
+        "id": "c5",
+        "jp": "ます",
+        "kana": "ます",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "禮貌語尾"
+      },
+      {
+        "id": "c6",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～ます",
+        "chunkIds": [
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表示習慣或未來動作。",
+      "connection": "動詞連用形＋ます",
+      "usage": "介紹工作時間",
+      "notes": "過去完成用ました。",
+      "similar": "過去完成用ました。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "明日は家で働きます。",
+        "kana": "あしたはいえではたらきます。",
+        "zh": "明天在家工作。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_003",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "公共場所",
+    "jp": "ここに名前を書いてください。",
+    "kana": "ここになまえをかいてください。",
+    "zh": "請在這裡寫上姓名。",
+    "grammar": "～てください",
+    "tags": [
+      "～てください",
+      "公共場所"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "ここ",
+        "kana": "ここ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "這裡"
+      },
+      {
+        "id": "c2",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c3",
+        "jp": "名前",
+        "kana": "なまえ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "姓名"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "書いて",
+        "kana": "かいて",
+        "type": "verb",
+        "maskable": true,
+        "zh": "寫",
+        "base": "書く"
+      },
+      {
+        "id": "c6",
+        "jp": "ください",
+        "kana": "ください",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "請"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～てください",
+        "chunkIds": [
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "請對方做某件事。",
+      "connection": "動詞て形＋ください",
+      "usage": "填表指示",
+      "notes": "對長輩可改用ていただけますか。",
+      "similar": "對長輩可改用ていただけますか。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "窓を開けてください。",
+        "kana": "まどをあけてください。",
+        "zh": "請打開窗戶。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_004",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "學校",
+    "jp": "妹は今本を読んでいます。",
+    "kana": "いもうとはいまほんをよんでいます。",
+    "zh": "妹妹現在正在看書。",
+    "grammar": "～ています",
+    "tags": [
+      "～ています",
+      "學校"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "妹",
+        "kana": "いもうと",
+        "type": "noun",
+        "maskable": true,
+        "zh": "妹妹"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "今",
+        "kana": "いま",
+        "type": "noun",
+        "maskable": true,
+        "zh": "現在"
+      },
+      {
+        "id": "c4",
+        "jp": "本",
+        "kana": "ほん",
+        "type": "noun",
+        "maskable": true,
+        "zh": "書"
+      },
+      {
+        "id": "c5",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c6",
+        "jp": "読んで",
+        "kana": "よんで",
+        "type": "verb",
+        "maskable": true,
+        "zh": "讀",
+        "base": "読む"
+      },
+      {
+        "id": "c7",
+        "jp": "います",
+        "kana": "います",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "正在"
+      },
+      {
+        "id": "c8",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～ています",
+        "chunkIds": [
+          "c6",
+          "c7"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表示動作正在進行。",
+      "connection": "動詞て形＋います",
+      "usage": "描述眼前情況",
+      "notes": "住んでいます等也可表示持續狀態。",
+      "similar": "住んでいます等也可表示持續狀態。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "兄は料理をしています。",
+        "kana": "あにはりょうりをしています。",
+        "zh": "哥哥正在做菜。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_005",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "公共場所",
+    "jp": "ここに座ってもいいですか。",
+    "kana": "ここにすわってもいいですか。",
+    "zh": "我可以坐在這裡嗎？",
+    "grammar": "～てもいいです",
+    "tags": [
+      "～てもいいです",
+      "公共場所"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "ここ",
+        "kana": "ここ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "這裡"
+      },
+      {
+        "id": "c2",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c3",
+        "jp": "座って",
+        "kana": "すわって",
+        "type": "verb",
+        "maskable": true,
+        "zh": "坐",
+        "base": "座る"
+      },
+      {
+        "id": "c4",
+        "jp": "もいいですか",
+        "kana": "もいいですか",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "可以嗎"
+      },
+      {
+        "id": "c5",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～てもいいです",
+        "chunkIds": [
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "詢問是否得到許可。",
+      "connection": "動詞て形＋もいいですか",
+      "usage": "使用共用空間",
+      "notes": "てください是請別人做，てもいいですか是問自己可否做。",
+      "similar": "てください是請別人做，てもいいですか是問自己可否做。",
+      "tone": "禮貌詢問",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "窓を開けてもいいですか。",
+        "kana": "まどをあけてもいいですか。",
+        "zh": "可以打開窗戶嗎？"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_006",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "公共場所",
+    "jp": "図書館で大きな声を出してはいけません。",
+    "kana": "としょかんでおおきなこえをだしてはいけません。",
+    "zh": "在圖書館不可以大聲說話。",
+    "grammar": "～てはいけません",
+    "tags": [
+      "～てはいけません",
+      "公共場所"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "図書館",
+        "kana": "としょかん",
+        "type": "noun",
+        "maskable": true,
+        "zh": "圖書館"
+      },
+      {
+        "id": "c2",
+        "jp": "で",
+        "kana": "で",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作地點"
+      },
+      {
+        "id": "c3",
+        "jp": "大きな声",
+        "kana": "おおきなこえ",
+        "type": "phrase",
+        "maskable": true,
+        "zh": "大聲"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "出して",
+        "kana": "だして",
+        "type": "verb",
+        "maskable": true,
+        "zh": "發出",
+        "base": "出す"
+      },
+      {
+        "id": "c6",
+        "jp": "はいけません",
+        "kana": "はいけません",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "不可以"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～てはいけません",
+        "chunkIds": [
+          "c5",
+          "c6"
+        ]
+      },
+      {
+        "id": "g2",
+        "type": "phrase",
+        "label": "大きな声を出す",
+        "chunkIds": [
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表示禁止某項行為。",
+      "connection": "動詞て形＋はいけません",
+      "usage": "規則、規定及正式提醒",
+      "notes": "口語可說「～ちゃだめ」。注意禁止和免除義務的差別。",
+      "similar": "～てはいけません：禁止。\n～てもいいです：允許。\n～なくてもいいです：不做也可以。\n～なければなりません：必須做。",
+      "tone": "正式提醒",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "ここで写真を撮ってはいけません。",
+        "kana": "ここでしゃしんをとってはいけません。",
+        "zh": "這裡不可以拍照。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_007",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "食物",
+    "jp": "今日は冷たい水が飲みたいです。",
+    "kana": "きょうはつめたいみずがのみたいです。",
+    "zh": "今天我想喝冰水。",
+    "grammar": "～たいです",
+    "tags": [
+      "～たいです",
+      "食物"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "今日",
+        "kana": "きょう",
+        "type": "noun",
+        "maskable": true,
+        "zh": "今天"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "冷たい",
+        "kana": "つめたい",
+        "type": "adjective",
+        "maskable": true,
+        "zh": "冰涼的"
+      },
+      {
+        "id": "c4",
+        "jp": "水",
+        "kana": "みず",
+        "type": "noun",
+        "maskable": true,
+        "zh": "水"
+      },
+      {
+        "id": "c5",
+        "jp": "が",
+        "kana": "が",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主語或對象"
+      },
+      {
+        "id": "c6",
+        "jp": "飲み",
+        "kana": "のみ",
+        "type": "verb",
+        "maskable": true,
+        "zh": "喝",
+        "base": "飲む"
+      },
+      {
+        "id": "c7",
+        "jp": "たいです",
+        "kana": "たいです",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "想要"
+      },
+      {
+        "id": "c8",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～たいです",
+        "chunkIds": [
+          "c6",
+          "c7"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表達自己的願望。",
+      "connection": "動詞ます形去ます＋たいです",
+      "usage": "談想做的事",
+      "notes": "想要物品可用名詞＋が欲しいです。",
+      "similar": "想要物品可用名詞＋が欲しいです。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "京都に行きたいです。",
+        "kana": "きょうとにいきたいです。",
+        "zh": "我想去京都。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_008",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "興趣",
+    "jp": "日曜日に一緒に映画を見ませんか。",
+    "kana": "にちようびにいっしょにえいがをみませんか。",
+    "zh": "星期日要不要一起看電影？",
+    "grammar": "～ませんか",
+    "tags": [
+      "～ませんか",
+      "興趣"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "日曜日",
+        "kana": "にちようび",
+        "type": "noun",
+        "maskable": true,
+        "zh": "星期日"
+      },
+      {
+        "id": "c2",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c3",
+        "jp": "一緒に",
+        "kana": "いっしょに",
+        "type": "adverb",
+        "maskable": true,
+        "zh": "一起"
+      },
+      {
+        "id": "c4",
+        "jp": "映画",
+        "kana": "えいが",
+        "type": "noun",
+        "maskable": true,
+        "zh": "電影"
+      },
+      {
+        "id": "c5",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c6",
+        "jp": "見",
+        "kana": "み",
+        "type": "verb",
+        "maskable": true,
+        "zh": "看",
+        "base": "見る"
+      },
+      {
+        "id": "c7",
+        "jp": "ませんか",
+        "kana": "ませんか",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "要不要"
+      },
+      {
+        "id": "c8",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～ませんか",
+        "chunkIds": [
+          "c6",
+          "c7"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "委婉地邀請對方。",
+      "connection": "動詞ます形去ます＋ませんか",
+      "usage": "邀朋友出門",
+      "notes": "ましょう的提議較直接。",
+      "similar": "ましょう的提議較直接。",
+      "tone": "禮貌詢問",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "一緒に散歩しませんか。",
+        "kana": "いっしょにさんぽしませんか。",
+        "zh": "要一起散步嗎？"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_009",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "時間",
+    "jp": "明日十時に駅で会いましょう。",
+    "kana": "あしたじゅうじにえきであいましょう。",
+    "zh": "明天十點在車站見吧。",
+    "grammar": "～ましょう",
+    "tags": [
+      "～ましょう",
+      "時間"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "明日",
+        "kana": "あした",
+        "type": "noun",
+        "maskable": true,
+        "zh": "明天"
+      },
+      {
+        "id": "c2",
+        "jp": "十時",
+        "kana": "じゅうじ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "十點"
+      },
+      {
+        "id": "c3",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c4",
+        "jp": "駅",
+        "kana": "えき",
+        "type": "noun",
+        "maskable": true,
+        "zh": "車站"
+      },
+      {
+        "id": "c5",
+        "jp": "で",
+        "kana": "で",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作地點"
+      },
+      {
+        "id": "c6",
+        "jp": "会い",
+        "kana": "あい",
+        "type": "verb",
+        "maskable": true,
+        "zh": "見面",
+        "base": "会う"
+      },
+      {
+        "id": "c7",
+        "jp": "ましょう",
+        "kana": "ましょう",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "一起吧"
+      },
+      {
+        "id": "c8",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～ましょう",
+        "chunkIds": [
+          "c6",
+          "c7"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "提議一起做某事。",
+      "connection": "動詞ます形去ます＋ましょう",
+      "usage": "安排見面",
+      "notes": "ませんか更著重詢問意願。",
+      "similar": "ませんか更著重詢問意願。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "少し休みましょう。",
+        "kana": "すこしやすみましょう。",
+        "zh": "休息一下吧。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_010",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "天氣",
+    "jp": "今日は寒いですから、コートを着ます。",
+    "kana": "きょうはさむいですから、こーとをきます。",
+    "zh": "因為今天很冷，所以我穿大衣。",
+    "grammar": "～から",
+    "tags": [
+      "～から",
+      "天氣"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "今日",
+        "kana": "きょう",
+        "type": "noun",
+        "maskable": true,
+        "zh": "今天"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "寒い",
+        "kana": "さむい",
+        "type": "adjective",
+        "maskable": true,
+        "zh": "冷"
+      },
+      {
+        "id": "c4",
+        "jp": "です",
+        "kana": "です",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "是"
+      },
+      {
+        "id": "c5",
+        "jp": "から",
+        "kana": "から",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "因為"
+      },
+      {
+        "id": "c6",
+        "jp": "、",
+        "kana": "、",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      },
+      {
+        "id": "c7",
+        "jp": "コート",
+        "kana": "こーと",
+        "type": "noun",
+        "maskable": true,
+        "zh": "大衣"
+      },
+      {
+        "id": "c8",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c9",
+        "jp": "着ます",
+        "kana": "きます",
+        "type": "verb",
+        "maskable": true,
+        "zh": "穿",
+        "base": "着る"
+      },
+      {
+        "id": "c10",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～から",
+        "chunkIds": [
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "指出後面行動的原因。",
+      "connection": "原因句＋から、結果句",
+      "usage": "解釋行動理由",
+      "notes": "ので語氣通常較柔和。",
+      "similar": "ので語氣通常較柔和。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "雨ですから、家にいます。",
+        "kana": "あめですから、いえにいます。",
+        "zh": "因為下雨所以待在家。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_011",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "興趣",
+    "jp": "私は歌を歌うのが好きです。",
+    "kana": "わたしはうたをうたうのがすきです。",
+    "zh": "我喜歡唱歌。",
+    "grammar": "～のが好きです",
+    "tags": [
+      "～のが好きです",
+      "興趣"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "私",
+        "kana": "わたし",
+        "type": "noun",
+        "maskable": true,
+        "zh": "我"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "歌",
+        "kana": "うた",
+        "type": "noun",
+        "maskable": true,
+        "zh": "歌"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "歌う",
+        "kana": "うたう",
+        "type": "verb",
+        "maskable": true,
+        "zh": "唱",
+        "base": "歌う"
+      },
+      {
+        "id": "c6",
+        "jp": "のが好きです",
+        "kana": "のがすきです",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "喜歡"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～のが好きです",
+        "chunkIds": [
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "把動作名詞化以表達喜好。",
+      "connection": "動詞辭書形＋のが好きです",
+      "usage": "介紹興趣",
+      "notes": "單純名詞直接接が好きです。",
+      "similar": "單純名詞直接接が好きです。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "本を読むのが好きです。",
+        "kana": "ほんをよむのがすきです。",
+        "zh": "我喜歡看書。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_012",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "學校",
+    "jp": "兄は漢字を読むことができます。",
+    "kana": "あにはかんじをよむことができます。",
+    "zh": "哥哥看得懂漢字。",
+    "grammar": "～ことができます",
+    "tags": [
+      "～ことができます",
+      "學校"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "兄",
+        "kana": "あに",
+        "type": "noun",
+        "maskable": true,
+        "zh": "哥哥"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "漢字",
+        "kana": "かんじ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "漢字"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "読む",
+        "kana": "よむ",
+        "type": "verb",
+        "maskable": true,
+        "zh": "讀",
+        "base": "読む"
+      },
+      {
+        "id": "c6",
+        "jp": "ことができます",
+        "kana": "ことができます",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "能夠"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～ことができます",
+        "chunkIds": [
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表達具備某項能力。",
+      "connection": "動詞辭書形＋ことができます",
+      "usage": "說明技能",
+      "notes": "也可用可能形読めます。",
+      "similar": "也可用可能形読めます。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "私は泳ぐことができます。",
+        "kana": "わたしはおよぐことができます。",
+        "zh": "我會游泳。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_013",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "工作",
+    "jp": "今日中に仕事を終えなければなりません。",
+    "kana": "きょうじゅうにしごとをおえなければなりません。",
+    "zh": "我必須在今天內完成工作。",
+    "grammar": "～なければなりません",
+    "tags": [
+      "～なければなりません",
+      "工作"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "今日中",
+        "kana": "きょうじゅう",
+        "type": "noun",
+        "maskable": true,
+        "zh": "今天之內"
+      },
+      {
+        "id": "c2",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c3",
+        "jp": "仕事",
+        "kana": "しごと",
+        "type": "noun",
+        "maskable": true,
+        "zh": "工作"
+      },
+      {
+        "id": "c4",
+        "jp": "を",
+        "kana": "を",
+        "type": "particle",
+        "maskable": true,
+        "zh": "動作對象"
+      },
+      {
+        "id": "c5",
+        "jp": "終え",
+        "kana": "おえ",
+        "type": "verb",
+        "maskable": true,
+        "zh": "完成",
+        "base": "終える"
+      },
+      {
+        "id": "c6",
+        "jp": "なければなりません",
+        "kana": "なければなりません",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "必須"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～なければなりません",
+        "chunkIds": [
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表示有義務完成。",
+      "connection": "動詞ない形去ない＋なければなりません",
+      "usage": "正式說明責任",
+      "notes": "口語常縮成なきゃ。",
+      "similar": "口語常縮成なきゃ。",
+      "tone": "正式提醒",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "早く起きなければなりません。",
+        "kana": "はやくおきなければなりません。",
+        "zh": "必須早起。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_014",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "購物",
+    "jp": "袋は買わなくてもいいです。",
+    "kana": "ふくろはかわなくてもいいです。",
+    "zh": "不用買袋子。",
+    "grammar": "～なくてもいいです",
+    "tags": [
+      "～なくてもいいです",
+      "購物"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "袋",
+        "kana": "ふくろ",
+        "type": "noun",
+        "maskable": true,
+        "zh": "袋子"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "買わ",
+        "kana": "かわ",
+        "type": "verb",
+        "maskable": true,
+        "zh": "買",
+        "base": "買う"
+      },
+      {
+        "id": "c4",
+        "jp": "なくてもいいです",
+        "kana": "なくてもいいです",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "不用"
+      },
+      {
+        "id": "c5",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～なくてもいいです",
+        "chunkIds": [
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表示不做也可以。",
+      "connection": "動詞ない形去ない＋なくてもいいです",
+      "usage": "免除不必要的行動",
+      "notes": "てはいけません是禁止，なくてもいいです是可自由決定。",
+      "similar": "てはいけません是禁止，なくてもいいです是可自由決定。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "明日は来なくてもいいです。",
+        "kana": "あしたはこなくてもいいです。",
+        "zh": "明天不用來。"
+      }
+    ]
+  },
+  {
+    "id": "n5_grammar_015",
+    "schemaVersion": 2,
+    "level": "N5",
+    "category": "grammar",
+    "topic": "交通",
+    "jp": "私は新幹線に乗ったことがあります。",
+    "kana": "わたしはしんかんせんにのったことがあります。",
+    "zh": "我曾經坐過新幹線。",
+    "grammar": "～たことがあります",
+    "tags": [
+      "～たことがあります",
+      "交通"
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "jp": "私",
+        "kana": "わたし",
+        "type": "noun",
+        "maskable": true,
+        "zh": "我"
+      },
+      {
+        "id": "c2",
+        "jp": "は",
+        "kana": "は",
+        "type": "particle",
+        "maskable": true,
+        "zh": "主題"
+      },
+      {
+        "id": "c3",
+        "jp": "新幹線",
+        "kana": "しんかんせん",
+        "type": "noun",
+        "maskable": true,
+        "zh": "新幹線"
+      },
+      {
+        "id": "c4",
+        "jp": "に",
+        "kana": "に",
+        "type": "particle",
+        "maskable": true,
+        "zh": "時間或目標"
+      },
+      {
+        "id": "c5",
+        "jp": "乗った",
+        "kana": "のった",
+        "type": "verb",
+        "maskable": true,
+        "zh": "搭過",
+        "base": "乗る"
+      },
+      {
+        "id": "c6",
+        "jp": "ことがあります",
+        "kana": "ことがあります",
+        "type": "grammar",
+        "maskable": true,
+        "zh": "曾經"
+      },
+      {
+        "id": "c7",
+        "jp": "。",
+        "kana": "。",
+        "type": "punctuation",
+        "maskable": false,
+        "zh": "標點"
+      }
+    ],
+    "maskGroups": [
+      {
+        "id": "g1",
+        "type": "grammar",
+        "label": "～たことがあります",
+        "chunkIds": [
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "explanation": {
+      "meaning": "表達過去曾有的經驗。",
+      "connection": "動詞た形＋ことがあります",
+      "usage": "交流旅行經驗",
+      "notes": "辭書形＋ことがあります表示偶爾會做。",
+      "similar": "辭書形＋ことがあります表示偶爾會做。",
+      "tone": "禮貌表達",
+      "register": "日常會話及一般書面語"
+    },
+    "examples": [
+      {
+        "jp": "北海道に行ったことがあります。",
+        "kana": "ほっかいどうにいったことがあります。",
+        "zh": "去過北海道。"
+      }
+    ]
+  }
+]
